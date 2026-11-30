@@ -4855,6 +4855,43 @@
           "shared_at": "2026-11-30 16:20:34"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.com/pdf/convert-jpg-to-pdf-online",
+      "title": "Convert JPG to PDF Online",
+      "platform_id": "aspose",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7533206638909026304",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7533206638909026304/",
+          "shared_at": "2026-11-30 16:33:52"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "21217093093_2118474815759976",
+          "post_url": "https://www.facebook.com/21217093093_2118474815759976",
+          "shared_at": "2026-11-30 16:33:52"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5153307",
+          "post_url": "https://dev.to/aspose-com/convert-jpg-to-pdf-online-21an",
+          "shared_at": "2026-11-30 16:33:52"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:eggoktuifgtllh2d3med5xm7/app.bsky.feed.post/3n3k5ws465x2o",
+          "post_url": "https://bsky.app/profile/aspose.bsky.social/post/3n3k5ws465x2o",
+          "shared_at": "2026-11-30 16:33:52"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117706354353525345",
+          "post_url": "https://mastodon.social/@aspose/117706354353525345",
+          "shared_at": "2026-11-30 16:33:52"
+        }
+      }
     }
   ]
 }
