@@ -5003,6 +5003,43 @@
           "shared_at": "2026-12-04 05:42:07"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/imaging/merge-jpeg-images-online-free-api-to-merge-images-in-csharp",
+      "title": "JPG Merge, Merge JPG Online, Combine JPG, Merge JPEG in C#",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7534618245690023936",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7534618245690023936/",
+          "shared_at": "2026-12-04 14:03:04"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1470762488495290",
+          "post_url": "https://www.facebook.com/118018898863167_1470762488495290",
+          "shared_at": "2026-12-04 14:03:04"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5184394",
+          "post_url": "https://dev.to/asposecloud/jpg-merge-merge-jpg-online-combine-jpg-merge-jpeg-in-c-1j2a",
+          "shared_at": "2026-12-04 14:03:04"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n3txesw2hh2p",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n3txesw2hh2p",
+          "shared_at": "2026-12-04 14:03:04"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117728410610252473",
+          "post_url": "https://mastodon.social/@aspose_cloud/117728410610252473",
+          "shared_at": "2026-12-04 14:03:04"
+        }
+      }
     }
   ]
 }
