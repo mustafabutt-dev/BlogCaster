@@ -5040,6 +5040,43 @@
           "shared_at": "2026-12-04 14:03:04"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.conholdate.com/total/convert-pdf-to-base64-online",
+      "title": "Convert PDF to Base64 Online",
+      "platform_id": "conholdate",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7534980285357051905",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7534980285357051905/",
+          "shared_at": "2026-12-05 14:01:40"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "207189803258967_1675943194545994",
+          "post_url": "https://www.facebook.com/207189803258967_1675943194545994",
+          "shared_at": "2026-12-05 14:01:40"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5191323",
+          "post_url": "https://dev.to/conholdate/convert-pdf-to-base64-online-1njn",
+          "shared_at": "2026-12-05 14:01:40"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:i2p7vq2scbvz2ucjgdbsxyzg/app.bsky.feed.post/3n3whrb2tkm2h",
+          "post_url": "https://bsky.app/profile/conholdate.bsky.social/post/3n3whrb2tkm2h",
+          "shared_at": "2026-12-05 14:01:40"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117734067420638015",
+          "post_url": "https://mastodon.social/@conholdate/117734067420638015",
+          "shared_at": "2026-12-05 14:01:40"
+        }
+      }
     }
   ]
 }
