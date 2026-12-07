@@ -5114,6 +5114,43 @@
           "shared_at": "2026-12-06 14:20:09"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/cells/migrate-from-old-to-new-model-in-nodejs-sdk",
+      "title": "Migrating from Old to New Model in Aspose.Cells Cloud Node.js SDK",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7535743018780385282",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7535743018780385282/",
+          "shared_at": "2026-12-07 16:32:32"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1474196428151896",
+          "post_url": "https://www.facebook.com/118018898863167_1474196428151896",
+          "shared_at": "2026-12-07 16:32:32"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5207467",
+          "post_url": "https://dev.to/asposecloud/migrating-from-old-to-new-model-in-asposecells-cloud-nodejs-sdk-3j3e",
+          "shared_at": "2026-12-07 16:32:32"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n43r4ujprp2f",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n43r4ujprp2f",
+          "shared_at": "2026-12-07 16:32:32"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117745985306491513",
+          "post_url": "https://mastodon.social/@aspose_cloud/117745985306491513",
+          "shared_at": "2026-12-07 16:32:32"
+        }
+      }
     }
   ]
 }
