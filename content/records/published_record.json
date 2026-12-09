@@ -5219,6 +5219,37 @@
           "shared_at": "2026-12-08 16:21:20"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.conholdate.com/total/zip-to-tar-conversion-in-java",
+      "title": "ZIP to TAR Conversion in Java",
+      "platform_id": "conholdate",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7536500033081405440",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7536500033081405440/",
+          "shared_at": "2026-12-09 18:40:35"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5225423",
+          "post_url": "https://dev.to/conholdate/zip-to-tar-conversion-in-java-873",
+          "shared_at": "2026-12-09 18:40:35"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:i2p7vq2scbvz2ucjgdbsxyzg/app.bsky.feed.post/3n4az7n3ypa25",
+          "post_url": "https://bsky.app/profile/conholdate.bsky.social/post/3n4az7n3ypa25",
+          "shared_at": "2026-12-09 18:40:35"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117757813380610990",
+          "post_url": "https://mastodon.social/@conholdate/117757813380610990",
+          "shared_at": "2026-12-09 18:40:35"
+        }
+      }
     }
   ]
 }
