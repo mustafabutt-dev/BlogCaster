@@ -5281,6 +5281,43 @@
           "shared_at": "2026-12-10 20:29:40"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/imaging/crop-image-in-java",
+      "title": "Crop Image in Java. Crop Photo Crop Picture Crop PNG Online",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7537271879850496000",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537271879850496000/",
+          "shared_at": "2026-12-11 21:47:42"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1478739541030918",
+          "post_url": "https://www.facebook.com/118018898863167_1478739541030918",
+          "shared_at": "2026-12-11 21:47:42"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5243208",
+          "post_url": "https://dev.to/asposecloud/crop-image-in-java-crop-photo-crop-picture-crop-png-online-mpg",
+          "shared_at": "2026-12-11 21:47:42"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n4gelzvirm2a",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n4gelzvirm2a",
+          "shared_at": "2026-12-11 21:47:42"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117769873710486950",
+          "post_url": "https://mastodon.social/@aspose_cloud/117769873710486950",
+          "shared_at": "2026-12-11 21:47:42"
+        }
+      }
     }
   ]
 }
