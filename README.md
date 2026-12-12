@@ -1,121 +1,108 @@
 # BlogCaster
 
-A CLI-based agent that fetches blog posts from Hugo-based blog platforms via RSS feeds, formats them into platform-specific social media posts using an LLM, and publishes them to LinkedIn, X (Twitter), and Facebook.
+An AI agent that shares our blog posts on social media automatically. It picks a blog post that hasn't been shared yet, checks the page for problems, writes a post for each network with an LLM, and publishes it to **LinkedIn, Facebook, Dev.to, Bluesky, Mastodon and X**. It has been running since March 2026 for blog.aspose.com, blog.aspose.cloud, blog.groupdocs.cloud and blog.conholdate.com.
 
-The agent is platform-driven — each blog platform is registered in a JSON registry and the agent can operate independently per platform. Adding a new blog platform requires only a new entry in the registry file, no code changes.
+The agent is platform-driven: each blog is an entry in a JSON registry, and adding a new blog needs no code changes.
+
+- **Dashboard:** https://blog-dashboard-lovat.vercel.app/dashboard/blogcaster
 
 ## How It Works
 
 ```
-RSS Feed ──> Record Check ──> Post Selection ──> LLM Formatting ──> LinkedIn + X + Facebook Post ──> Record Save
+Pick post (RSS or Search Console) ──> Health check ──> LLM formatting per network ──> Publish to each network ──> Save record ──> Report metrics
 ```
 
-Five FastMCP servers handle the core operations, coordinated by a central orchestrator:
+Nine FastMCP servers (stdio transport) do the work, coordinated by a central orchestrator:
 
 | MCP Server | Role |
 |---|---|
-| **rss-fetcher** | Fetches and parses Hugo RSS feeds and individual blog posts |
-| **record-keeper** | Tracks published posts in JSON, prevents duplicates |
-| **linkedin-poster** | Posts formatted content to LinkedIn personal profile |
-| **x-poster** | Posts formatted tweets to X (Twitter) via tweepy |
-| **facebook-poster** | Posts formatted content to a Facebook Page via Graph API |
+| **rss-fetcher** | Fetches Hugo RSS feeds and individual posts, converts articles to Markdown, runs the pre-share health check |
+| **gsc-fetcher** | Reads page performance (clicks, impressions, CTR, position) from Google Search Console |
+| **record-keeper** | Tracks published posts in JSON and prevents duplicates |
+| **linkedin-poster** | Posts to a LinkedIn personal profile with an article card |
+| **facebook-poster** | Posts to each brand's Facebook Page via the Graph API |
+| **devto-poster** | Cross-posts full articles to each brand's Dev.to organization |
+| **bluesky-poster** | Posts to each brand's Bluesky account with a link card |
+| **mastodon-poster** | Posts to each brand's mastodon.social account with the featured image |
+| **x-poster** | Posts to X (Twitter) via tweepy (currently paused, see below) |
 
-## Two Operating Modes
+Each network is posted to independently: one failing never blocks the others.
+
+## Operating Modes
+
+### Auto Mode
+
+Give a platform ID. The agent picks a post that hasn't been shared yet and shares it.
+
+```bash
+python -m agent_engine.social_agent.main --auto --platform aspose-cloud
+```
+
+Two ways to pick the post (`--strategy`):
+
+- **`latest`** (default): the newest unshared post from the blog's RSS feed.
+- **`gsc`**: an older post that ranks in Google but gets few clicks, taken from Google Search Console. It only considers English pages at least 28 days old, in position 30 or better, with 20+ impressions; pages with a CTR of 3% or lower come first.
 
 ### Manual Mode
 
-Provide a specific blog post URL. The agent auto-detects the platform, fetches the content, formats it, posts it to LinkedIn, X, and Facebook, and records the result. Also used to retry failed platforms for a previously posted URL.
+Give a specific blog post URL. The agent detects the brand from the URL, then shares it. Also used to retry the networks that failed for a URL shared earlier.
 
 ```bash
 python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post"
 ```
 
-### Auto Mode
-
-Specify a platform ID. The agent fetches the RSS feed, picks the latest unpublished post, formats it, posts it to LinkedIn, X, and Facebook, and records the result.
-
-```bash
-python -m agent_engine.social_agent.main --auto --platform aspose
-python -m agent_engine.social_agent.main --auto --platform groupdocs
-python -m agent_engine.social_agent.main --auto --platform conholdate
-```
-
 ## Prerequisites
 
-- Python 3.10+
-- A self-hosted GPT-OSS LLM endpoint (OpenAI-compatible API)
-- A LinkedIn OAuth 2.0 access token with `w_member_social` scope
-- X (Twitter) OAuth 1.0a credentials with Read and Write permissions
-- A Facebook Page Access Token with `pages_read_engagement` and `pages_manage_posts` permissions
+- Python 3.10+ (CI uses 3.12)
+- An OpenAI-compatible LLM endpoint (our self-hosted GPT-OSS)
+- Credentials for each network you want to post to:
+  - **LinkedIn:** OAuth 2.0 access token with `w_member_social` scope
+  - **Facebook:** a Page Access Token per brand with `pages_read_engagement` and `pages_manage_posts`
+  - **Dev.to:** an API key, and the brand's Dev.to organization ID in the registry
+  - **Bluesky:** a handle and app password per brand
+  - **Mastodon:** an access token per brand (scopes `read:accounts`, `write:statuses`, `write:media`)
+  - **X:** OAuth 1.0a credentials with Read and Write permissions
+- For the `gsc` strategy: a Google service account key with access to the Search Console property
 
 ## Setup
 
-### 1. Clone and navigate to the project
+### 1. Clone the project
 
 ```bash
-cd socialAgent
+git clone https://gitlab.recruitize.ai/sialkot/lahore-aspose/lahore-blogs-team/BlogCaster.git
+cd BlogCaster
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install "mcp<2.0.0" feedparser httpx beautifulsoup4 aiofiles pydantic-settings openai tweepy
+pip install "mcp<2.0.0" feedparser httpx beautifulsoup4 aiofiles openai pydantic-settings tweepy google-auth python-dateutil
 ```
 
 ### 3. Configure environment variables
-
-Copy the example file and fill in your credentials:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` with your values:
+`.env.example` lists every variable, grouped by network. The main groups:
 
-```
-# LLM Configuration (GPT-OSS)
-PROFESSIONALIZE_BASE_URL=https://your-gpt-oss-endpoint.com/v1
-PROFESSIONALIZE_API_KEY_2=your-api-key
-PROFESSIONALIZE_LLM_MODEL=your-model-name
-
-# LinkedIn Configuration
-LINKEDIN_ACCESS_TOKEN=your-linkedin-oauth-token
-
-# X (Twitter) Configuration
-X_API_KEY=your-x-api-key
-X_API_SECRET=your-x-api-secret
-X_ACCESS_TOKEN=your-x-access-token
-X_ACCESS_TOKEN_SECRET=your-x-access-token-secret
-
-# Facebook Page Configuration (default — used by aspose-cloud)
-FACEBOOK_PAGE_ID=your-facebook-page-id
-FACEBOOK_PAGE_ACCESS_TOKEN=your-facebook-page-access-token
-
-# Facebook Page Configuration (platform-specific overrides)
-FACEBOOK_GROUPDOCS_PAGE_ID=your-groupdocs-facebook-page-id
-FACEBOOK_GROUPDOCS_PAGE_ACCESS_TOKEN=your-groupdocs-facebook-page-access-token
-FACEBOOK_CONHOLDATE_PAGE_ID=your-conholdate-facebook-page-id
-FACEBOOK_CONHOLDATE_PAGE_ACCESS_TOKEN=your-conholdate-facebook-page-access-token
-FACEBOOK_ASPOSE_PAGE_ID=your-aspose-facebook-page-id
-FACEBOOK_ASPOSE_PAGE_ACCESS_TOKEN=your-aspose-facebook-page-access-token
-```
-
-> **Note:** `FACEBOOK_ASPOSE_*` is for the plain **`aspose`** platform (blog.aspose.com), a separate blog and Facebook Page from `aspose-cloud` (blog.aspose.cloud), which keeps using the default `FACEBOOK_PAGE_ID`/`FACEBOOK_PAGE_ACCESS_TOKEN` above.
-
-| Variable | Description |
+| Variables | Purpose |
 |---|---|
-| `PROFESSIONALIZE_BASE_URL` | Base URL of your OpenAI-compatible LLM endpoint |
-| `PROFESSIONALIZE_API_KEY_2` | API key for the LLM endpoint |
-| `PROFESSIONALIZE_LLM_MODEL` | Model name to use for text generation |
-| `LINKEDIN_ACCESS_TOKEN` | Pre-generated LinkedIn OAuth 2.0 access token |
-| `X_API_KEY` | X (Twitter) API consumer key |
-| `X_API_SECRET` | X (Twitter) API consumer secret |
-| `X_ACCESS_TOKEN` | X (Twitter) OAuth 1.0a access token |
-| `X_ACCESS_TOKEN_SECRET` | X (Twitter) OAuth 1.0a access token secret |
-| `FACEBOOK_PAGE_ID` | Facebook Page numeric ID (default, used by aspose-cloud) |
-| `FACEBOOK_PAGE_ACCESS_TOKEN` | Facebook Page Access Token (default, used by aspose-cloud) |
-| `FACEBOOK_{BRAND}_PAGE_ID` | Platform-specific Facebook Page ID (e.g. `FACEBOOK_GROUPDOCS_PAGE_ID`) |
-| `FACEBOOK_{BRAND}_PAGE_ACCESS_TOKEN` | Platform-specific Facebook Page Access Token |
+| `PROFESSIONALIZE_BASE_URL`, `PROFESSIONALIZE_API_KEY_2`, `PROFESSIONALIZE_LLM_MODEL` | LLM endpoint, key and model |
+| `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_TOKEN_EXPIRES_AT` | LinkedIn token and its expiry date (shared by all brands) |
+| `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_ACCESS_TOKEN` | Default Facebook Page (used by `aspose-cloud`) |
+| `FACEBOOK_{BRAND}_PAGE_ID`, `FACEBOOK_{BRAND}_PAGE_ACCESS_TOKEN` | Per-brand Facebook Pages, e.g. `FACEBOOK_GROUPDOCS_PAGE_ID` |
+| `DEVTO_API_KEY`, `DEVTO_PUBLISH` | Dev.to key; set `DEVTO_PUBLISH=false` to save drafts instead of publishing |
+| `BLUESKY_{PLATFORM_ID}_HANDLE`, `BLUESKY_{PLATFORM_ID}_APP_PASSWORD` (or `_PASSWORD`) | Per-brand Bluesky account, e.g. `BLUESKY_ASPOSE_CLOUD_HANDLE` |
+| `MASTODON_{PLATFORM_ID}_ACCESS_TOKEN` | Per-brand Mastodon account, e.g. `MASTODON_GROUPDOCS_CLOUD_ACCESS_TOKEN` |
+| `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | X credentials (shared by all brands) |
+| `GSC_SERVICE_ACCOUNT_KEY_PATH` | Path to the Google service account JSON key |
+| `METRICS_GOOGLE_SCRIPT_URL_TEAM`, `METRICS_TOKEN_TEAM`, `METRICS_API_URL`, `METRICS_API_KEY` | Where run metrics are reported |
+
+For Bluesky and Mastodon, `{PLATFORM_ID}` is the full platform ID uppercased with `-` turned into `_` (`aspose-cloud` → `ASPOSE_CLOUD`). For Facebook, `{BRAND}` is the part before the first `-` (see [Adding a New Blog Platform](#adding-a-new-blog-platform)). Dev.to, Bluesky and Mastodon are skipped for a brand that has no Dev.to org ID or credentials for them; Facebook falls back to the default Page.
+
+> **Note:** `FACEBOOK_ASPOSE_*` is for the plain **`aspose`** platform (blog.aspose.com), a separate blog and Facebook Page from `aspose-cloud` (blog.aspose.cloud), which keeps using the default `FACEBOOK_PAGE_ID`/`FACEBOOK_PAGE_ACCESS_TOKEN`.
 
 ## LinkedIn Token Renewal
 
@@ -303,66 +290,115 @@ Check `expires_at` — a value of `0` means the token never expires.
 
 ## Usage
 
-All commands must be run from the project root directory.
-
-### Post a specific blog URL (Manual Mode)
+All commands run from the project root.
 
 ```bash
-python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post"
-```
-
-### Post the latest unposted blog from a platform (Auto Mode)
-
-```bash
+# Share the newest unshared post for a brand
 python -m agent_engine.social_agent.main --auto --platform aspose
-```
 
-### Target a specific social media platform
+# Share an underperforming post picked from Google Search Console
+python -m agent_engine.social_agent.main --auto --platform aspose --strategy gsc
 
-```bash
-# Post to Facebook only
-python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post" --target facebook
+# Share a specific URL (or retry the networks that failed for it)
+python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post"
 
-# Post to LinkedIn only
-python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post" --target linkedin
+# Post to one network only: linkedin, facebook, devto, bluesky, mastodon or x (default: all)
+python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post" --target bluesky
 
-# Post to X only
-python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post" --target x
+# Dry run: pick the post and write every network's text, but publish and record nothing
+python -m agent_engine.social_agent.main --auto --platform aspose --dry-run
 
-# Post to all platforms (default)
-python -m agent_engine.social_agent.main --url "https://blog.aspose.com/some-post" --target all
-```
+# Skip reporting metrics to the dashboard (handy while testing)
+python -m agent_engine.social_agent.main --auto --platform aspose --no-metrics
 
-### List available platforms
-
-```bash
+# List available platforms
 python -m agent_engine.social_agent.main --auto
 ```
 
-Output:
+Run with no arguments to see the full usage help.
+
+## Post Formats
+
+| Network | What gets posted |
+|---|---|
+| **LinkedIn** | 60–100 words with the hook up front and 3–5 hashtags, plus a clickable article card (title, description, uploaded thumbnail). |
+| **Facebook** | 30–60 words with a call to action and 3–5 hashtags, posted as a photo post with the featured image; falls back to a link post when there's no image. |
+| **Dev.to** | The full article converted from the blog's HTML to Markdown, with cover image, LLM-picked tags and `canonical_url` pointing at the blog. |
+| **Bluesky** | Up to 300 characters with 2–3 hashtags and a link card (title, description, thumbnail). |
+| **Mastodon** | Text with 3–4 CamelCase hashtags, the blog URL, and the featured image attached with the post title as alt text. |
+| **X** | One punchy sentence with 2–3 hashtags and the URL, within 280 characters. |
+
+Every shared link carries UTM tags (`utm_source=<network>&utm_medium=social&utm_campaign=<campaign>`) when the platform has `utm_campaign` set in the registry. Dev.to's `canonical_url` always uses the clean URL.
+
+The featured image is checked before use: when a page's `og:image` is broken, the first working image in the article is used instead.
+
+### Dev.to rules
+
+Dev.to flagged the account in November 2026 for teaser posts that only linked to the blog, so cross-posts are now full articles with guardrails:
+
+- Only developer tutorials: the post needs code, at least 300 prose words, and a title that doesn't look like an announcement or promotion.
+- At most one Dev.to post per brand every 20 hours.
+- Set `DEVTO_PUBLISH=false` to create drafts instead of publishing.
+
+## Pre-Share Health Check
+
+Before a post is shared, its page is checked for problems the blog team should fix:
+
+- Featured image (`og:image` / `twitter:image`) loads and is an image
+- Link-preview tags (`og:title`, `og:description`, `og:image`) are present
+- Meta description is present and 50–160 characters
+- Images and outbound links in the article load (up to 30 of each)
+- The canonical tag points at the page itself
+
+The check never blocks sharing. Each issue is logged on its own line for the dashboard:
 
 ```
-Error: --platform is required with --auto
-
-Available platforms:
-  - aspose          (Aspose Blog)
-  - groupdocs       (GroupDocs Blog)
-  - conholdate      (Conholdate Blog)
+HEALTH_CHECK | <brand> | <post url> | <issue type> | <detail>
+HEALTH_CHECK | <brand> | <post url> | OK | no issues found
 ```
 
-### Show usage help
+## Duplicate Prevention & Per-Platform Retry
 
-```bash
-python -m agent_engine.social_agent.main
-```
+Results are tracked per network in `content/records/published_record.json`. In **Auto Mode**, a URL that already has a record is skipped. In **Manual Mode**, a URL that succeeded on some networks but not others is retried only on the ones that failed.
+
+URLs are normalized (lowercased, trailing slashes and query parameters removed), so `https://blog.aspose.com/post/` and `https://blog.aspose.com/post?utm=123` count as the same post.
+
+A record is saved only when at least one network succeeds, so a run where everything failed can be retried.
+
+## Metrics & Dashboard
+
+Each run reports its metrics (brand, posts found, results per network, LLM token usage, run duration, status) to the team Google Sheet and the production metrics API, which feed the [BlogCaster dashboard](https://blog-dashboard-lovat.vercel.app/dashboard/blogcaster). The dashboard also reads the `HEALTH_CHECK` log lines. Use `--no-metrics` to skip reporting.
+
+## Automation (GitHub Actions)
+
+Each brand has its own workflow that runs twice a week at 05:00 UTC: one run shares the newest post, the other uses the Search Console strategy. After the run, the updated `published_record.json` is committed back to `main`.
+
+| Workflow | Platform | Latest | GSC |
+|---|---|---|---|
+| `blogcaster.yml` (Aspose Cloud) | `aspose-cloud` | Monday | Friday |
+| `blogcaster-groupdocs-cloud.yml` | `groupdocs-cloud` | Tuesday | Thursday |
+| `blogcaster-conholdate.yml` | `conholdate` | Wednesday | Saturday |
+| `blogcaster-aspose.yml` | `aspose` | Sunday | Monday |
+
+Every workflow can also be run by hand (**Actions → Run workflow**) with a mode, platform, target network, URL and strategy.
+
+Maintenance workflows:
+
+| Workflow | Schedule | What it does |
+|---|---|---|
+| `facebook-token-renewal.yml` | 1st of each month | Renews every brand's Facebook tokens (see Facebook Token Auto-Renewal) |
+| `linkedin-token-alert.yml` | 1st and 15th | Opens a GitHub issue when the LinkedIn token is 14 days from expiring |
+| `mirror-conholdate.yml` | Every push to `main` | Mirrors `main` to `github.com/conholdate/blog-caster` |
+
+The BlogCaster workflows also push their records commit to the conholdate mirror, since commits pushed by a workflow don't trigger `mirror-conholdate.yml`. Mirroring uses the `CONHOLDATE_PUSH_TOKEN` secret, a classic PAT with the `repo` and `workflow` scopes.
 
 ## Adding a New Blog Platform
 
-Adding a new brand requires **no code changes** — just configuration:
+Adding a new brand needs **no code changes**, only configuration.
 
-### 1. Add to platform registry
+### 1. Add to the platform registry
 
-Edit `registry/platforms_registry.json` and add a new entry:
+Add an entry to `registry/platforms_registry.json`:
 
 ```json
 {
@@ -370,99 +406,92 @@ Edit `registry/platforms_registry.json` and add a new entry:
   "name": "Conholdate Blog",
   "url": "https://blog.conholdate.com",
   "rss_feed": "https://blog.conholdate.com/index.xml",
-  "active": true
+  "active": true,
+  "devto_org_id": 15879,
+  "utm_campaign": "blogcaster"
 }
 ```
 
-### 2. Add platform-specific Facebook credentials
+| Field | Meaning |
+|---|---|
+| `id` | Platform ID used with `--platform` and in credential names |
+| `url`, `rss_feed` | Blog home page and its Hugo RSS feed (the `url` is also the Search Console property) |
+| `active` | Set `false` to disable the platform |
+| `devto_org_id` | Dev.to organization to cross-post to; `null` skips Dev.to |
+| `utm_campaign` | Adds UTM tags to shared links; leave out for none |
 
-Facebook credentials are resolved dynamically based on the platform name. The naming convention:
+Current platforms: `aspose` (blog.aspose.com), `aspose-cloud` (blog.aspose.cloud), `groupdocs` (blog.groupdocs.com, not scheduled), `groupdocs-cloud` (blog.groupdocs.cloud), `conholdate` (blog.conholdate.com).
 
-```
-FACEBOOK_{BRAND}_PAGE_ID
-FACEBOOK_{BRAND}_PAGE_ACCESS_TOKEN
-```
+### 2. Add the brand's credentials
 
-Where `{BRAND}` is the first part of the platform ID (before `-`), uppercased. **Exception:** `aspose-cloud` is hardcoded to always use the default `FACEBOOK_PAGE_ID`/`FACEBOOK_PAGE_ACCESS_TOKEN` and never does a brand lookup — this is because its brand prefix (`aspose`) would otherwise collide with the separate, plain `aspose` platform below. If you add a new hyphenated platform whose prefix collides with an existing bare platform ID, apply the same exclusion in `mcp_tools.py` and `orchestrator.py`.
+Add them to your `.env` locally and as GitHub Actions secrets:
+
+- **Bluesky / Mastodon:** `BLUESKY_{PLATFORM_ID}_HANDLE`, `BLUESKY_{PLATFORM_ID}_APP_PASSWORD`, `MASTODON_{PLATFORM_ID}_ACCESS_TOKEN`, using the full platform ID (`groupdocs-cloud` → `GROUPDOCS_CLOUD`).
+- **Facebook:** `FACEBOOK_{BRAND}_PAGE_ID` and `FACEBOOK_{BRAND}_PAGE_ACCESS_TOKEN`, where `{BRAND}` is the part of the platform ID before the first `-`, uppercased. Without them, the default `FACEBOOK_PAGE_ID` / `FACEBOOK_PAGE_ACCESS_TOKEN` are used.
+- **LinkedIn, Dev.to and X** credentials are shared by all brands.
+
+**Facebook exception:** `aspose-cloud` is hardcoded to the default `FACEBOOK_PAGE_ID`/`FACEBOOK_PAGE_ACCESS_TOKEN`, because its brand prefix (`aspose`) would otherwise collide with the separate `aspose` platform. If you add a hyphenated platform whose prefix collides with an existing platform ID, apply the same exclusion in `mcp_tools.py` and `orchestrator.py`.
 
 | Platform ID | Facebook env vars |
 |---|---|
-| `aspose-cloud` | `FACEBOOK_PAGE_ID` + `FACEBOOK_PAGE_ACCESS_TOKEN` (default, hardcoded — see exception above) |
+| `aspose-cloud` | `FACEBOOK_PAGE_ID` + `FACEBOOK_PAGE_ACCESS_TOKEN` (default, hardcoded) |
 | `groupdocs-cloud` | `FACEBOOK_GROUPDOCS_PAGE_ID` + `FACEBOOK_GROUPDOCS_PAGE_ACCESS_TOKEN` |
 | `conholdate` | `FACEBOOK_CONHOLDATE_PAGE_ID` + `FACEBOOK_CONHOLDATE_PAGE_ACCESS_TOKEN` |
 | `aspose` | `FACEBOOK_ASPOSE_PAGE_ID` + `FACEBOOK_ASPOSE_PAGE_ACCESS_TOKEN` |
 
-Add these to your `.env` file locally and as GitHub Actions secrets.
-
-If no platform-specific credentials are found, the default `FACEBOOK_PAGE_ID` / `FACEBOOK_PAGE_ACCESS_TOKEN` are used.
-
-LinkedIn and X credentials are shared across all brands.
-
 ### 3. Create a GitHub Actions workflow
 
-Copy an existing workflow file (e.g. `.github/workflows/blogcaster-groupdocs-cloud.yml`) and change:
+Copy an existing workflow (e.g. `.github/workflows/blogcaster-groupdocs-cloud.yml`) and change:
 
 - `name`: `BlogCaster — Your Brand`
-- `schedule`: Pick days that don't overlap with existing workflows
-- `platform default`: Your platform ID (e.g. `conholdate`)
-- Facebook env vars: Use your brand-specific secret names
+- `schedule`: two days that don't overlap with existing workflows, and the GSC day in the "Resolve strategy" step
+- the default platform ID
+- the brand-specific secret names (Facebook, Bluesky, Mastodon)
 
-Current schedule:
-
-| Workflow | Days | Cron |
-|---|---|---|
-| BlogCaster — Aspose Cloud | Mon & Fri | `0 5 * * 1,5` |
-| BlogCaster — GroupDocs Cloud | Tue & Thu | `0 5 * * 2,4` |
-| BlogCaster — Conholdate | Wed & Sat | `0 5 * * 3,6` |
-| BlogCaster — Aspose | Sun (latest) & Mon (gsc) | `0 5 * * 0,1` |
-
-### 4. Test locally
+### 4. Test
 
 ```bash
-python -m agent_engine.social_agent.main --auto --platform conholdate --target facebook
+python -m agent_engine.social_agent.main --auto --platform your-platform --dry-run
+python -m agent_engine.social_agent.main --auto --platform your-platform --target facebook
 ```
 
-### 5. Test on GitHub Actions
-
-Trigger manually via `workflow_dispatch` in the Actions tab, then confirm the scheduled run fires on the expected day.
+Then trigger the workflow by hand (**Actions → Run workflow**) and confirm the scheduled runs fire on the expected days.
 
 ## Project Structure
 
 ```
-socialAgent/
-├── agent_engine/
-│   └── social_agent/
-│       ├── main.py                  # CLI entry point
-│       ├── config.py                # Pydantic BaseSettings config
-│       ├── agent_logic/
-│       │   └── orchestrator.py      # Core workflow (manual + auto modes)
-│       ├── tools/
-│       │   └── mcp_tools.py         # MCP server wrappers
-│       └── utils/
-│           ├── helpers.py           # Logger setup + registry helpers
-│           ├── llm_service.py       # LLM formatting via OpenAI SDK
-│           └── prompts.py           # Platform-specific prompt templates
+BlogCaster/
+├── agent_engine/social_agent/
+│   ├── main.py                     # CLI entry point
+│   ├── config.py                   # Pydantic BaseSettings config
+│   ├── agent_logic/orchestrator.py # Core workflow (auto + manual modes, strategies, Dev.to rules)
+│   ├── tools/mcp_tools.py          # MCP server wrappers
+│   └── utils/
+│       ├── helpers.py              # Logger, registry, credentials, UTM helpers
+│       ├── llm_service.py          # LLM formatting via the OpenAI SDK
+│       ├── metrics.py              # Run metrics for the dashboard
+│       └── prompts.py              # Per-network prompt templates
 ├── mcp-servers/
-│   ├── rss-fetcher/server.py        # RSS feed parsing (feedparser + httpx + bs4)
-│   ├── linkedin-poster/server.py    # LinkedIn API posting (httpx)
-│   ├── x-poster/server.py           # X (Twitter) API posting (tweepy)
-│   ├── facebook-poster/server.py    # Facebook Page posting (httpx + Graph API)
-│   └── record-keeper/server.py      # JSON-based record storage (aiofiles)
-├── registry/
-│   └── platforms_registry.json      # Blog platform registry
-├── content/
-│   └── records/
-│       └── published_record.json    # Published post records
-├── logs/
-│   └── logs.txt                     # Application logs
-├── .env                             # Credentials (not committed)
-├── .env.example                     # Credential template
-└── .gitignore
+│   ├── rss-fetcher/                # RSS parsing, HTML→Markdown, health check
+│   ├── gsc-fetcher/                # Google Search Console page stats
+│   ├── record-keeper/              # JSON record storage
+│   ├── linkedin-poster/
+│   ├── facebook-poster/
+│   ├── devto-poster/
+│   ├── bluesky-poster/
+│   ├── mastodon-poster/
+│   └── x-poster/
+├── registry/platforms_registry.json  # Blog platform registry
+├── content/records/published_record.json  # What was shared where
+├── scripts/renew_facebook_tokens.py  # Facebook token renewal
+├── .github/workflows/              # Scheduled runs, token upkeep, mirroring
+├── logs/logs.txt                   # Application logs
+└── .env.example                    # Credential template
 ```
 
 ## Logs
 
-All operations are logged to `logs/logs.txt` with timestamps. Console output shows INFO-level messages, the log file captures DEBUG-level detail.
+All operations are logged to `logs/logs.txt` with timestamps. The console shows INFO messages; the log file keeps DEBUG detail.
 
 ```
 2026-03-17 03:28:49 | INFO     | social_agent | Starting Auto Mode for platform: aspose
@@ -473,71 +502,36 @@ All operations are logged to `logs/logs.txt` with timestamps. Console output sho
 2026-03-17 03:29:01 | INFO     | social_agent | Record saved for https://...
 ```
 
-## Duplicate Prevention & Per-Platform Retry
-
-The agent tracks posting results per platform. In **Auto Mode**, any URL with an existing record is skipped — it always picks a fresh post. In **Manual Mode** (`--url`), if a URL was previously posted to some platforms but not all, the agent retries only the failed platforms.
-
-URLs are normalized (lowercased, trailing slashes stripped, query parameters removed) to catch variations like:
-
-- `https://blog.aspose.com/post/` vs `https://blog.aspose.com/post`
-- `https://blog.aspose.com/post?utm=123` vs `https://blog.aspose.com/post`
-
-Records are only saved when at least one platform succeeds. If all platforms fail, no record is written so the URL can be retried on the next run.
-
-## Post Formats
-
-### LinkedIn
-- Professional tone, 150-200 words
-- Hook line that grabs attention
-- 3-5 relevant hashtags
-- Blog URL at the end
-
-### X (Twitter)
-- One punchy sentence + 2-3 relevant hashtags
-- Blog URL appended automatically
-- Total tweet fits within 280 characters
-
-### Facebook
-- Community-focused, friendly conversational tone, 150-200 words
-- Curiosity-driven hook line
-- Clear call-to-action (read the article, share thoughts, tag someone)
-- 3-5 relevant hashtags
-- Blog URL attached as a link
-
 ## Troubleshooting
 
 | Issue | Solution |
 |---|---|
-| `PROFESSIONALIZE_BASE_URL is not set` | Create `.env` file from `.env.example` and fill in LLM credentials |
-| `LinkedIn token is expired or invalid (401)` | Generate a new LinkedIn OAuth token and update `.env` |
-| `Insufficient permissions (403)` | Ensure your LinkedIn token has `w_member_social` scope |
-| `All recent posts have already been shared` | All RSS feed posts are already in the record — wait for new blog posts |
-| `X credentials have insufficient permissions (403)` | Regenerate X Access Token & Secret after enabling Read and Write permissions |
-| `X API rate limit exceeded (429)` | Wait a few minutes and try again |
-| `Facebook token is expired or invalid` | Get a new Page Access Token (see Facebook Page Setup above) |
-| `Insufficient permissions to post: (#200)` | You are using a User token instead of a Page token — use `me/accounts` to get the Page token |
-| `Facebook API rate limit exceeded` | Wait a few minutes and try again |
-| `Platform 'xxx' not found` | Check `registry/platforms_registry.json` for available platform IDs |
+| `PROFESSIONALIZE_BASE_URL is not set` | Create `.env` from `.env.example` and fill in the LLM credentials |
+| `LinkedIn token is expired or invalid (401)` | Generate a new LinkedIn token (see LinkedIn Token Renewal above) |
+| `Insufficient permissions (403)` on LinkedIn | Make sure the token has the `w_member_social` scope |
+| `Facebook token is expired or invalid` | Run the Facebook Token Renewal workflow, or get a new Page Access Token |
+| `Insufficient permissions to post: (#200)` | You are using a User token instead of a Page token; use `me/accounts` to get the Page token |
+| Dev.to skipped: "too short", "promo" or "already posted" | Expected: the Dev.to rules only cross-post tutorials, at most once per brand per 20 hours |
+| Bluesky or Mastodon skipped for a brand | Its `BLUESKY_{PLATFORM_ID}_*` or `MASTODON_{PLATFORM_ID}_ACCESS_TOKEN` credentials are missing |
+| `--strategy gsc` finds no candidate | No page passes the filters (English, 28+ days old, position ≤ 30, 20+ impressions, not already shared) |
+| `No valid unpublished posts found` | Every post in the RSS feed is already shared or unreachable; wait for new posts or use `--strategy gsc` |
+| X posting fails | The X API now needs paid credits for posting; X is paused |
+| API rate limit (429) | Wait a few minutes and try again |
+| `Platform 'xxx' not found` | Check `registry/platforms_registry.json` for the available IDs |
+
+## Current Status
+
+- Live for blog.aspose.com, blog.aspose.cloud, blog.groupdocs.cloud and blog.conholdate.com, with eight scheduled runs a week.
+- LinkedIn, Facebook, Dev.to, Bluesky and Mastodon are active for all four brands.
+- X posting is paused because the X API now charges for posting.
+- blog.groupdocs.com is in the registry but not on a schedule.
 
 ## Future Developments
 
-### Additional Social Media Platforms
-- **Medium / Dev.to** — Full article republishing (not just social snippets) for stronger SEO backlinks
-- **Blogger / WordPress** — Cross-post full articles to blogging platforms for wider reach and backlink injection
-
-### Performance Improvements
-- **Parallel LLM calls** — Run `format_for_linkedin()`, `format_for_x()`, and `format_for_facebook()` concurrently via `asyncio.gather()` instead of sequentially, reducing total formatting time as more platforms are added
-- **Content quality validation** — Pre-validate scraped content quality before sending to LLM, preventing wasted LLM calls on low-quality or garbage pages
-
-### Architecture Enhancements
-- **YAML-based prompt configuration** — Move platform prompts from code to YAML config files, enabling non-developers to tweak tone, length, and style without code changes
-- **REST API wrapper** — Expose the orchestrator as HTTP endpoints via FastAPI, enabling integration with web interfaces and workflow automation tools
-- **Lightweight connector pattern** — As platform count grows beyond 5+, evaluate a plugin-based connector architecture as an alternative to spinning up one MCP subprocess per platform
-
-### Extensibility (No Code Changes)
-| Goal | Change Required |
-|---|---|
-| Add a new blog platform | New entry in `registry/platforms_registry.json` |
-| Add a web UI | FastAPI layer wrapping the existing MCP tools |
-| Switch to a database | Replace `record-keeper/server.py` internals (same MCP interface) |
-
+- **More brands:** put blog.groupdocs.com on a schedule and onboard other team blogs.
+- **More places to publish:** cross-post full articles to Medium, Blogger or WordPress.
+- **Prompts in config:** move tone and length settings to YAML so non-developers can tweak them.
+- **Parallel LLM calls:** format all networks at once with `asyncio.gather()` instead of one after another.
+- **REST API / web UI:** expose the orchestrator over FastAPI to trigger runs and review posts.
+- **Lightweight connectors:** as networks grow, consider plugins instead of one MCP subprocess per network.
+- **Resume X posting** if the API becomes affordable again.
