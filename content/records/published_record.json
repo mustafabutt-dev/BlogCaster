@@ -5318,6 +5318,43 @@
           "shared_at": "2026-12-11 21:47:42"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.conholdate.com/total/digitally-sign-pdf-with-qr-code-in-csharp",
+      "title": "Digitally Sign PDF with QR Code in C#",
+      "platform_id": "conholdate",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7537613466455420928",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537613466455420928/",
+          "shared_at": "2026-12-12 20:25:00"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "207189803258967_1684639737009673",
+          "post_url": "https://www.facebook.com/207189803258967_1684639737009673",
+          "shared_at": "2026-12-12 20:25:00"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5250182",
+          "post_url": "https://dev.to/conholdate/digitally-sign-pdf-with-qr-code-in-c-mob",
+          "shared_at": "2026-12-12 20:25:00"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:i2p7vq2scbvz2ucjgdbsxyzg/app.bsky.feed.post/3n4iqh53wew2z",
+          "post_url": "https://bsky.app/profile/conholdate.bsky.social/post/3n4iqh53wew2z",
+          "shared_at": "2026-12-12 20:25:00"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117775210872108412",
+          "post_url": "https://mastodon.social/@conholdate/117775210872108412",
+          "shared_at": "2026-12-12 20:25:00"
+        }
+      }
     }
   ]
 }
