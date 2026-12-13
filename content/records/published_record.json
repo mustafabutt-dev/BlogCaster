@@ -5355,6 +5355,43 @@
           "shared_at": "2026-12-12 20:25:00"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.com/3d/image-to-lithophane-in-python",
+      "title": "Create a Lithophane from an Image in Python",
+      "platform_id": "aspose",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7537966467200413699",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7537966467200413699/",
+          "shared_at": "2026-12-13 19:47:44"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "21217093093_2134700024137455",
+          "post_url": "https://www.facebook.com/21217093093_2134700024137455",
+          "shared_at": "2026-12-13 19:47:44"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5256624",
+          "post_url": "https://dev.to/aspose-com/create-a-lithophane-from-an-image-in-python-2mk9",
+          "shared_at": "2026-12-13 19:47:44"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:eggoktuifgtllh2d3med5xm7/app.bsky.feed.post/3n4l6tfmqwp24",
+          "post_url": "https://bsky.app/profile/aspose.bsky.social/post/3n4l6tfmqwp24",
+          "shared_at": "2026-12-13 19:47:44"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117780726703930982",
+          "post_url": "https://mastodon.social/@aspose/117780726703930982",
+          "shared_at": "2026-12-13 19:47:44"
+        }
+      }
     }
   ]
 }
