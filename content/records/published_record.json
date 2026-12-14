@@ -5392,6 +5392,43 @@
           "shared_at": "2026-12-13 19:47:44"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/cells/migrate-from-old-to-new-model-in-net-sdk",
+      "title": "Migrating from Old to New Model in Aspose.Cells Cloud .NET SDK",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7538359120354152448",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538359120354152448/",
+          "shared_at": "2026-12-14 21:47:58"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1481947924043413",
+          "post_url": "https://www.facebook.com/118018898863167_1481947924043413",
+          "shared_at": "2026-12-14 21:47:58"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5266281",
+          "post_url": "https://dev.to/asposecloud/migrating-from-old-to-new-model-in-asposecells-cloud-net-sdk-2k25",
+          "shared_at": "2026-12-14 21:47:58"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n4nvzdy56u2t",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n4nvzdy56u2t",
+          "shared_at": "2026-12-14 21:47:58"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117786861791284217",
+          "post_url": "https://mastodon.social/@aspose_cloud/117786861791284217",
+          "shared_at": "2026-12-14 21:47:58"
+        }
+      }
     }
   ]
 }
