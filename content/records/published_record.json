@@ -5497,6 +5497,43 @@
           "shared_at": "2026-12-16 00:58:54"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.conholdate.com/total/convert-xps-to-jpg-in-java",
+      "title": "Convert XPS to JPG in Java",
+      "platform_id": "conholdate",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7538992908113375232",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7538992908113375232/",
+          "shared_at": "2026-12-16 15:46:26"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "207189803258967_1688909159916064",
+          "post_url": "https://www.facebook.com/207189803258967_1688909159916064",
+          "shared_at": "2026-12-16 15:46:26"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5284522",
+          "post_url": "https://dev.to/conholdate/convert-xps-to-jpg-in-java-bda",
+          "shared_at": "2026-12-16 15:46:26"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:i2p7vq2scbvz2ucjgdbsxyzg/app.bsky.feed.post/3n4scqoqw2q2x",
+          "post_url": "https://bsky.app/profile/conholdate.bsky.social/post/3n4scqoqw2q2x",
+          "shared_at": "2026-12-16 15:46:26"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117796764759622522",
+          "post_url": "https://mastodon.social/@conholdate/117796764759622522",
+          "shared_at": "2026-12-16 15:46:26"
+        }
+      }
     }
   ]
 }
