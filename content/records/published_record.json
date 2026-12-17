@@ -5534,6 +5534,43 @@
           "shared_at": "2026-12-16 15:46:26"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.groupdocs.cloud/editor/edit-word-documents-using-rest-api-in-node.js",
+      "title": "Edit Word Documents using REST API in Node.js",
+      "platform_id": "groupdocs-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7539289080824508416",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7539289080824508416/",
+          "shared_at": "2026-12-17 11:23:17"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "397134737390236_1685774313024164",
+          "post_url": "https://www.facebook.com/397134737390236_1685774313024164",
+          "shared_at": "2026-12-17 11:23:17"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5292905",
+          "post_url": "https://dev.to/groupdocs-cloud/edit-word-documents-using-rest-api-in-nodejs-4i7d",
+          "shared_at": "2026-12-17 11:23:17"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:kjmha4zyfddzrhv627ofjtj4/app.bsky.feed.post/3n4uej3u45n2w",
+          "post_url": "https://bsky.app/profile/groupdocs-cloud.bsky.social/post/3n4uej3u45n2w",
+          "shared_at": "2026-12-17 11:23:17"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117801392348245376",
+          "post_url": "https://mastodon.social/@groupdocs_cloud/117801392348245376",
+          "shared_at": "2026-12-17 11:23:17"
+        }
+      }
     }
   ]
 }
