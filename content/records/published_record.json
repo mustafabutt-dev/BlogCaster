@@ -5571,6 +5571,43 @@
           "shared_at": "2026-12-17 11:23:17"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/pdf/convert-pdf-to-pdf-a-using-python",
+      "title": "Convert PDF to PDF/A using Python REST API",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7539645796464455680",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7539645796464455680/",
+          "shared_at": "2026-12-18 11:00:45"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1485520063686199",
+          "post_url": "https://www.facebook.com/118018898863167_1485520063686199",
+          "shared_at": "2026-12-18 11:00:45"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5302609",
+          "post_url": "https://dev.to/asposecloud/convert-pdf-to-pdfa-using-python-rest-api-106",
+          "shared_at": "2026-12-18 11:00:45"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n4wtpphzx72i",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n4wtpphzx72i",
+          "shared_at": "2026-12-18 11:00:45"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117806966058068632",
+          "post_url": "https://mastodon.social/@aspose_cloud/117806966058068632",
+          "shared_at": "2026-12-18 11:00:45"
+        }
+      }
     }
   ]
 }
