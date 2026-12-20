@@ -5645,6 +5645,43 @@
           "shared_at": "2026-12-19 10:29:02"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.com/3d/convert-usdz-to-glb-in-python",
+      "title": "Convert USDZ to GLB in Python: Complete Developer Guide",
+      "platform_id": "aspose",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7540364938368770048",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540364938368770048/",
+          "shared_at": "2026-12-20 10:38:24"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "21217093093_2142074356733355",
+          "post_url": "https://www.facebook.com/21217093093_2142074356733355",
+          "shared_at": "2026-12-20 10:38:24"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5318542",
+          "post_url": "https://dev.to/aspose-com/convert-usdz-to-glb-in-python-complete-developer-guide-38n",
+          "shared_at": "2026-12-20 10:38:24"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:eggoktuifgtllh2d3med5xm7/app.bsky.feed.post/3n53tfk7q5u2r",
+          "post_url": "https://bsky.app/profile/aspose.bsky.social/post/3n53tfk7q5u2r",
+          "shared_at": "2026-12-20 10:38:24"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117818202833787055",
+          "post_url": "https://mastodon.social/@aspose/117818202833787055",
+          "shared_at": "2026-12-20 10:38:24"
+        }
+      }
     }
   ]
 }
