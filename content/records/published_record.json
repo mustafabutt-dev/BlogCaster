@@ -5682,6 +5682,43 @@
           "shared_at": "2026-12-20 10:38:24"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/cells/migrate-from-old-to-new-model-in-java-sdk",
+      "title": "Migrating from Old to New Model in Aspose.Cells Cloud Java SDK",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7540754662031847424",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7540754662031847424/",
+          "shared_at": "2026-12-21 12:27:01"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1488546656716873",
+          "post_url": "https://www.facebook.com/118018898863167_1488546656716873",
+          "shared_at": "2026-12-21 12:27:01"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5328694",
+          "post_url": "https://dev.to/asposecloud/migrating-from-old-to-new-model-in-asposecells-cloud-java-sdk-3pd5",
+          "shared_at": "2026-12-21 12:27:01"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n56jwptep62r",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n56jwptep62r",
+          "shared_at": "2026-12-21 12:27:01"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117824292224778994",
+          "post_url": "https://mastodon.social/@aspose_cloud/117824292224778994",
+          "shared_at": "2026-12-21 12:27:01"
+        }
+      }
     }
   ]
 }
