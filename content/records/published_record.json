@@ -5824,6 +5824,43 @@
           "shared_at": "2026-12-23 11:58:22"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.groupdocs.cloud/merger/split-pdf-into-multiple-pdf-in-nodejs",
+      "title": "Split PDF into Multiple PDF in Node.JS",
+      "platform_id": "groupdocs-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7541835843011833856",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7541835843011833856/",
+          "shared_at": "2026-12-24 12:03:13"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "397134737390236_1692926228975639",
+          "post_url": "https://www.facebook.com/397134737390236_1692926228975639",
+          "shared_at": "2026-12-24 12:03:13"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5358383",
+          "post_url": "https://dev.to/groupdocs-cloud/split-pdf-into-multiple-pdf-in-nodejs-16l7",
+          "shared_at": "2026-12-24 12:03:13"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:kjmha4zyfddzrhv627ofjtj4/app.bsky.feed.post/3n5fzywz4g32y",
+          "post_url": "https://bsky.app/profile/groupdocs-cloud.bsky.social/post/3n5fzywz4g32y",
+          "shared_at": "2026-12-24 12:03:13"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117841185567100490",
+          "post_url": "https://mastodon.social/@groupdocs_cloud/117841185567100490",
+          "shared_at": "2026-12-24 12:03:13"
+        }
+      }
     }
   ]
 }
