@@ -5861,6 +5861,43 @@
           "shared_at": "2026-12-24 12:03:13"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/imaging/deskew-image-in-java",
+      "title": "Deskew Image Online in Java. Auto Deskew Photo or Deskew PDF",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7542197478654304256",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7542197478654304256/",
+          "shared_at": "2026-12-25 12:00:15"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1492743046297234",
+          "post_url": "https://www.facebook.com/118018898863167_1492743046297234",
+          "shared_at": "2026-12-25 12:00:15"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5367747",
+          "post_url": "https://dev.to/asposecloud/deskew-image-online-in-java-auto-deskew-photo-or-deskew-pdf-105k",
+          "shared_at": "2026-12-25 12:00:15"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n5ikck7ydf2p",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n5ikck7ydf2p",
+          "shared_at": "2026-12-25 12:00:15"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117846836201606114",
+          "post_url": "https://mastodon.social/@aspose_cloud/117846836201606114",
+          "shared_at": "2026-12-25 12:00:15"
+        }
+      }
     }
   ]
 }
