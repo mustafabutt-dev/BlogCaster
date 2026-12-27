@@ -5935,6 +5935,43 @@
           "shared_at": "2026-12-26 11:26:54"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.com/3d/convert-stl-to-usdz-in-python",
+      "title": "Convert STL to USDZ in Python: Step-by-Step Guide for AR",
+      "platform_id": "aspose",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7542917040806985728",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7542917040806985728/",
+          "shared_at": "2026-12-27 11:39:34"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "21217093093_2149939612613496",
+          "post_url": "https://www.facebook.com/21217093093_2149939612613496",
+          "shared_at": "2026-12-27 11:39:34"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5384278",
+          "post_url": "https://dev.to/aspose-com/convert-stl-to-usdz-in-python-step-by-step-guide-for-ar-2674",
+          "shared_at": "2026-12-27 11:39:34"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:eggoktuifgtllh2d3med5xm7/app.bsky.feed.post/3n5nk3dtg6y2w",
+          "post_url": "https://bsky.app/profile/aspose.bsky.social/post/3n5nk3dtg6y2w",
+          "shared_at": "2026-12-27 11:39:34"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117858079468629020",
+          "post_url": "https://mastodon.social/@aspose/117858079468629020",
+          "shared_at": "2026-12-27 11:39:34"
+        }
+      }
     }
   ]
 }
