@@ -5972,6 +5972,43 @@
           "shared_at": "2026-12-27 11:39:34"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/cells/find-replace-and-audit-content",
+      "title": "Find, Replace, and Audit Content",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7543311406016753664",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7543311406016753664/",
+          "shared_at": "2026-12-28 13:46:36"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1495874845984054",
+          "post_url": "https://www.facebook.com/118018898863167_1495874845984054",
+          "shared_at": "2026-12-28 13:46:36"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5395304",
+          "post_url": "https://dev.to/asposecloud/find-replace-and-audit-content-1kg7",
+          "shared_at": "2026-12-28 13:46:36"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n5qbng5ya32e",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n5qbng5ya32e",
+          "shared_at": "2026-12-28 13:46:36"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117864241264292977",
+          "post_url": "https://mastodon.social/@aspose_cloud/117864241264292977",
+          "shared_at": "2026-12-28 13:46:36"
+        }
+      }
     }
   ]
 }
