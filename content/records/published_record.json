@@ -6083,6 +6083,43 @@
           "shared_at": "2026-12-29 13:21:59"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.conholdate.com/total/visio-to-svg-conversion-in-java",
+      "title": "Visio to SVG Conversion in Java",
+      "platform_id": "conholdate",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7544016980484358144",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7544016980484358144/",
+          "shared_at": "2026-12-30 12:30:19"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "207189803258967_1704346878372292",
+          "post_url": "https://www.facebook.com/207189803258967_1704346878372292",
+          "shared_at": "2026-12-30 12:30:19"
+        },
+        "devto": {
+          "status": "success",
+          "post_id": "5414927",
+          "post_url": "https://dev.to/conholdate/visio-to-svg-conversion-in-java-4fg0",
+          "shared_at": "2026-12-30 12:30:19"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:i2p7vq2scbvz2ucjgdbsxyzg/app.bsky.feed.post/3n5v6ctuw442a",
+          "post_url": "https://bsky.app/profile/conholdate.bsky.social/post/3n5v6ctuw442a",
+          "shared_at": "2026-12-30 12:30:19"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117875265874183112",
+          "post_url": "https://mastodon.social/@conholdate/117875265874183112",
+          "shared_at": "2026-12-30 12:30:19"
+        }
+      }
     }
   ]
 }
