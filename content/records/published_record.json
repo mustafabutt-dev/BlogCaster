@@ -6151,6 +6151,37 @@
           "shared_at": "2026-12-31 12:50:55"
         }
       }
+    },
+    {
+      "blog_url": "https://blog.aspose.cloud/archives",
+      "title": "Archive",
+      "platform_id": "aspose-cloud",
+      "shared_on": {
+        "linkedin": {
+          "status": "success",
+          "post_id": "urn:li:share:7544756666651553792",
+          "post_url": "https://www.linkedin.com/feed/update/urn:li:share:7544756666651553792/",
+          "shared_at": "2027-01-01 13:29:30"
+        },
+        "facebook": {
+          "status": "success",
+          "post_id": "118018898863167_1500393688865503",
+          "post_url": "https://www.facebook.com/118018898863167_1500393688865503",
+          "shared_at": "2027-01-01 13:29:30"
+        },
+        "bluesky": {
+          "status": "success",
+          "post_id": "at://did:plc:mcmc7a7e2buqim2xxxr2ljgk/app.bsky.feed.post/3n62ckm2k372w",
+          "post_url": "https://bsky.app/profile/aspose-cloud.bsky.social/post/3n62ckm2k372w",
+          "shared_at": "2027-01-01 13:29:30"
+        },
+        "mastodon": {
+          "status": "success",
+          "post_id": "117886823237794834",
+          "post_url": "https://mastodon.social/@aspose_cloud/117886823237794834",
+          "shared_at": "2027-01-01 13:29:30"
+        }
+      }
     }
   ]
 }
